@@ -45,6 +45,15 @@ export default function Footer() {
         try { sessionStorage.removeItem("devToastShown"); } catch {}
     }, [location.pathname]);
 
+    const openDevWhatsApp = () => {
+        const phone = Math.random() < 0.5 ? "916361713435" : "919739752703";
+        window.open(
+            `https://wa.me/${phone}?text=${encodeURIComponent("Hi, I'm interested in building a website.")}`,
+            "_blank",
+            "noopener,noreferrer"
+        );
+    };
+
     return (
         <>
             {/* Dev toast — fixed, fires once when footer scrolls into view */}
@@ -52,8 +61,8 @@ export default function Footer() {
                 aria-live="polite"
                 role="button"
                 tabIndex={0}
-                onClick={() => window.open(`https://wa.me/916361713435?text=${encodeURIComponent("Hi, I'm interested in building a website.")}`, "_blank")}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') window.open(`https://wa.me/916361713435?text=${encodeURIComponent("Hi, I'm interested in building a website.")}`, "_blank"); }}
+                onClick={openDevWhatsApp}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openDevWhatsApp(); }}
                 style={{
                     position: "fixed",
                     bottom: "1.25rem",
@@ -63,7 +72,7 @@ export default function Footer() {
                     cursor: toastVisible ? "pointer" : "default",
                     transition: "opacity 0.5s ease, transform 0.5s ease",
                     opacity: toastVisible ? 1 : 0,
-                    transform: toastVisible ? "translateY(0) scale(0.8)" : "translateY(20px) scale(0.8)",
+                    transform: toastVisible ? "translateY(0) scale(1.04)" : "translateY(20px) scale(1.04)",
                     transformOrigin: "bottom right",
                 }}
             >
