@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Instagram, Phone, Mail, MapPin } from "lucide-react";
-import { PHONE_DISPLAY, EMAIL, INSTAGRAM_URL, waLink, handleExternalClick } from "@/lib/api";
+import { BOOKING_URL, PHONE_DISPLAY, EMAIL, INSTAGRAM_URL, waLink, handleExternalClick } from "@/lib/api";
 import { IMAGES as IMG } from "@/lib/data";
 
 export default function Footer() {
@@ -115,7 +115,7 @@ export default function Footer() {
                         <h4 className="font-display uppercase tracking-widest text-sm mb-4 text-neon-red">Explore</h4>
                         <ul className="space-y-2 text-white/70">
                             <li><Link to="/services" className="hover:text-white">Services</Link></li>
-                            <li><Link to="/booking" className="hover:text-white">Book a Slot</Link></li>
+                            <li><a href={BOOKING_URL} onClick={handleExternalClick(BOOKING_URL)} target="_blank" rel="noreferrer" className="hover:text-white">Book a Slot</a></li>
                             <li><Link to="/cafe-booking" className="hover:text-white">Full Café Booking</Link></li>
                             <li><Link to="/about" className="hover:text-white">About Us</Link></li>
                         </ul>

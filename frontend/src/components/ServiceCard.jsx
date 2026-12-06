@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { waLink, handleExternalClick } from "@/lib/api";
+import { BOOKING_URL, handleExternalClick } from "@/lib/api";
 import { SERVICE_IMAGES } from "@/lib/data";
 
 export default function ServiceCard({ service, index = 0 }) {
@@ -28,22 +27,15 @@ export default function ServiceCard({ service, index = 0 }) {
                 </div>
                 <p className="text-white/70 text-sm leading-relaxed mb-6">{service.description}</p>
                 <div className="flex flex-col sm:flex-row gap-3">
-                    <Link
-                        to={`/booking?service=${service.id}`}
+                    <a
+                        href={BOOKING_URL}
+                        onClick={handleExternalClick(BOOKING_URL)}
+                        target="_blank"
+                        rel="noreferrer"
                         data-testid={`book-${service.id}-btn`}
                         className="flex-1 btn-clip bg-neon-red hover:bg-neon-redSoft text-white font-display uppercase tracking-wider text-xs px-4 py-3 flex items-center justify-center gap-2 transition-colors"
                     >
                         Book Now <ArrowRight size={14} />
-                    </Link>
-                    <a
-                        href={waLink(`Hi, I want to book ${service.name} at GAMEBREW`)}
-                        onClick={handleExternalClick(waLink(`Hi, I want to book ${service.name} at GAMEBREW`))}
-                        target="_blank"
-                        rel="noreferrer"
-                        data-testid={`whatsapp-${service.id}-btn`}
-                        className="flex-1 btn-clip border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-black font-display uppercase tracking-wider text-xs px-4 py-3 flex items-center justify-center gap-2 transition-colors"
-                    >
-                        WhatsApp
                     </a>
                 </div>
             </div>

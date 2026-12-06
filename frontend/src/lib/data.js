@@ -6,6 +6,7 @@ export const IMAGES = {
     pool: "/assets/images/pool.jpeg",
     ps5Rooms: "/assets/images/ps5-rooms.jpeg",
     skullPc: "/assets/images/skull-pc.jpeg",
+    gta6: "/assets/images/gta6.jpg",
 };
 
 export const SERVICE_IMAGES = {
@@ -14,6 +15,52 @@ export const SERVICE_IMAGES = {
     racing: IMAGES.racing,
     pool: IMAGES.pool,
 };
+
+export const DEFAULT_SERVICES = [
+    {
+        id: "pc",
+        name: "PC Gaming",
+        tagline: "High-end rigs. Zero lag.",
+        price_per_hour: 90,
+        price_label: "₹90/hour",
+        resource_count: 14,
+        icon: "monitor",
+        description: "14 high-performance gaming PCs with RTX 5060 GPUs, mechanical keyboards, and 200Hz displays.",
+    },
+    {
+        id: "ps5",
+        name: "PS5 Private Rooms",
+        tagline: "Private cinematic gaming.",
+        price_per_hour: 150,
+        extra_fee: 50,
+        price_label: "₹150/hour + ₹50 controller",
+        resource_count: 4,
+        icon: "gamepad-2",
+        description: "4 private PS5 rooms with 4K TVs, Comfortable sofa's, and full surround sound.",
+    },
+    {
+        id: "racing",
+        name: "Sim Racing",
+        tagline: "Full-motion racing rigs.",
+        price_per_hour: 200,
+        price_half_hour: 120,
+        price_label: "₹200/hour · ₹120/30min",
+        resource_count: 2,
+        icon: "car",
+        description: "2 pro-grade racing simulators with force-feedback wheels, pedals and curved displays.",
+    },
+    {
+        id: "pool",
+        name: "Pool Tables",
+        tagline: "American-style 8-ball.",
+        price_per_hour: 200,
+        price_half_hour: 120,
+        price_label: "₹200/hour · ₹120/30min",
+        resource_count: 2,
+        icon: "circle-dot",
+        description: "2 American pool tables with premium cues and chalk under moody warm-white lighting.",
+    },
+];
 
 export const TESTIMONIALS = [
     {
@@ -55,7 +102,7 @@ export const TESTIMONIALS = [
 ];
 
 export const FEATURES = [
-    { title: "10 Gaming PCs", desc: "RTX GPUs, 144Hz panels, mechanical keys.", icon: "monitor" },
+    { title: "14 Gaming PCs", desc: "RTX GPUs, 200Hz panels, mechanical keys.", icon: "monitor" },
     { title: "4 PS5 Rooms", desc: "Private, soundproofed, 4K TVs.", icon: "gamepad-2" },
     { title: "2 Sim Racers", desc: "Full-motion force feedback rigs.", icon: "car" },
     { title: "2 Pool Tables", desc: "American 8-ball under moody neon.", icon: "circle-dot" },
@@ -65,29 +112,31 @@ export const FEATURES = [
 
 export const GAMES_MENU = {
     pc: [
-        { name: "Valorant", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=500" },
-        { name: "CS Source", image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&q=80&w=500" },
-        { name: "CS GO", image: "https://images.unsplash.com/photo-1610041321420-a596dd148c90?auto=format&fit=crop&q=80&w=500" },
-        { name: "CS 2", image: "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?auto=format&fit=crop&q=80&w=500" },
-        { name: "GTA 5", image: "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&q=80&w=500" },
-        { name: "Call of Duty MW", image: "https://images.unsplash.com/photo-1603484435881-817ab41d3151?auto=format&fit=crop&q=80&w=500" },
-        { name: "League of Legends", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=500" },
+        { name: "Valorant", image: "/assets/images/games/PC games/Valorant.jpg" },
+        { name: "CS 2", image: "/assets/images/games/PC games/CS 2.jpg" },
+        { name: "CS Source", image: "/assets/images/games/PC games/CS Source.jpg" },
+        { name: "Call of Duty MW 4", image: "/assets/images/games/PC games/Call of Duty MW 4.jpeg" },
+        { name: "GTA 5", image: "/assets/images/games/PC games/GTA 5.jpg" },
+        { name: "Dota 2", image: "/assets/images/games/PC games/Dota 2.jpg" },
+        { name: "PUBG PC", image: "/assets/images/games/PC games/PUBG PC.jpg" },
     ],
     ps5: [
-        { name: "FIFA 26", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=500" },
-        { name: "WWE 26", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&q=80&w=500" },
-        { name: "Tekken 8", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=500" },
-        { name: "Mortal Kombat 11", image: "https://images.unsplash.com/photo-1580234797602-22c37b4a6217?auto=format&fit=crop&q=80&w=500" },
-        { name: "Cricket 24", image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=500" },
-        { name: "GTA 5", image: "https://images.unsplash.com/photo-1605901309584-818e25960b8f?auto=format&fit=crop&q=80&w=500" },
-        { name: "Spider-Man 2", image: "https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&q=80&w=500" },
-        { name: "Spider-Man Miles Morales", image: "https://images.unsplash.com/photo-1608889476561-6242cb3ce893?auto=format&fit=crop&q=80&w=500" },
+        { name: "FC 26", image: "/assets/images/games/PS5/FC 26.jpg" },
+        { name: "FC 27", image: "/assets/images/games/PS5/FC 27.jpg" },
+        { name: "WWE 26", image: "/assets/images/games/PS5/WWE 26.jpeg" },
+        { name: "Tekken 8", image: "/assets/images/games/PS5/Tekken 8.jpg" },
+        { name: "Mortal Kombat 11", image: "/assets/images/games/PS5/Mortal Kombat 11.jpg" },
+        { name: "GTA 6", image: "/assets/images/games/PS5/GTA 6.jpg" },
+        { name: "Spider-Man 2", image: "/assets/images/games/PS5/Spider-Man 2.jpg" },
+        { name: "Ghost of Yotei", image: "/assets/images/games/PS5/Ghost of Yotei.jpg" },
+        { name: "Split Fiction", image: "/assets/images/games/PS5/Split Fiction.jpg" },
+        { name: "Sonic Racing", image: "/assets/images/games/PS5/Sonic Racing.jpg" },
     ],
     racing: [
-        { name: "Forza Horizon 5", image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&q=80&w=500" },
-        { name: "Gran Turismo 7", image: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&q=80&w=500" },
-        { name: "Need for Speed", image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&q=80&w=500" },
-        { name: "Assetto Corsa", image: "https://images.unsplash.com/photo-1503370621402-bde17b4865bd?auto=format&fit=crop&q=80&w=500" },
+        { name: "Forza Horizon 5", image: "/assets/images/games/SIM Racing/Forza Horizon 5.jpg" },
+        { name: "Gran Turismo 7", image: "/assets/images/games/SIM Racing/Gran Turismo 7.jpg" },
+        { name: "Need for Speed Unbound", image: "/assets/images/games/SIM Racing/Need for Speed Unbound.jpg" },
+        { name: "F1 26", image: "/assets/images/games/SIM Racing/F1 26.jpg" },
     ],
     cafe: [
         { name: "Monster & Redbull", image: "https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&q=80&w=500" },
@@ -101,3 +150,87 @@ export const GAMES_MENU = {
         { name: "2 American V-leg Pool Tables", image: "https://images.unsplash.com/photo-1596700813958-fce07de3fc3c?auto=format&fit=crop&q=80&w=500" },
     ]
 };
+
+export const CAFE_MENU = [
+    {
+        category: "Cold Beverages",
+        icon: "cup-soda",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=600",
+        items: [
+            { name: "Classic Cold Coffee", price: 90 },
+            { name: "Chocolate Shake", price: 90 },
+            { name: "Oreo Shake", price: 90 },
+            { name: "Strawberry Shake", price: 90 },
+            { name: "Classic Mojito", price: 90 },
+            { name: "Blue Lagoon", price: 90 },
+        ],
+    },
+    {
+        category: "Quick Bites",
+        icon: "flame",
+        image: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&q=80&w=600",
+        items: [
+            { name: "Classic Fries", price: 100 },
+            { name: "Peri Peri Fries", price: 120 },
+            { name: "Cheese Loaded Fries", price: 140 },
+            { name: "Cheese Corn Nuggets", price: 130 },
+            { name: "Chicken Nuggets", price: 150 },
+            { name: "Chicken Popcorn", price: 150 },
+        ],
+    },
+    {
+        category: "Momos",
+        icon: "utensils",
+        image: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&q=80&w=600",
+        items: [
+            { name: "Veg Momo", price: 140 },
+            { name: "Veg Kurkure Momo", price: 150 },
+            { name: "Chicken Momo", price: 140 },
+            { name: "Chicken Kurkure Momo", price: 150 },
+        ],
+    },
+    {
+        category: "Burger",
+        icon: "sandwich",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=600",
+        items: [
+            { name: "Veg Burger", price: 100 },
+            { name: "Veg Cheese Burger", price: 120 },
+            { name: "Chicken Burger", price: 120 },
+            { name: "Chicken Cheese Burger", price: 140 },
+        ],
+    },
+    {
+        category: "Sandwich",
+        icon: "sandwich",
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=600",
+        items: [
+            { name: "Veg Sandwich", price: 80 },
+            { name: "Veg Cheese Sandwich", price: 90 },
+            { name: "Chicken Sandwich", price: 120 },
+            { name: "Chicken Cheese Sandwich", price: 130 },
+        ],
+    },
+    {
+        category: "Maggie",
+        icon: "soup",
+        image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&q=80&w=600",
+        items: [
+            { name: "Classic Maggie", price: 70 },
+            { name: "Cheese Maggie", price: 80 },
+            { name: "Masala Maggie", price: 90 },
+            { name: "Cheese Masala Maggie", price: 100 },
+            { name: "Chicken Cheese Maggie", price: 120 },
+        ],
+    },
+    {
+        category: "Hot Beverages",
+        icon: "coffee",
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600",
+        items: [
+            { name: "Tea", price: 30 },
+            { name: "Coffee", price: 40 },
+            { name: "Hot Chocolate", price: 50 },
+        ],
+    },
+];

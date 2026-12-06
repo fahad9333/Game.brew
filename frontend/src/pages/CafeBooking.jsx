@@ -37,7 +37,7 @@ export default function CafeBooking() {
                     <h1 className="font-display text-4xl md:text-6xl font-black mb-6">Own the <span className="neon-red">Arena.</span></h1>
                     <img src={IMAGES.pc} alt="" className="w-full object-cover neon-border mb-6"/>
                     <p className="text-white/70 leading-relaxed">
-                        Book all 10 PCs, 4 PS5 rooms, both sim racers, and pool tables for your private event.
+                        Book all 14 PCs, 4 PS5 rooms, both sim racers, and pool tables for your private event.
                         Perfect for birthdays, corporate nights, tournaments, and product launches.
                     </p>
                 </div>

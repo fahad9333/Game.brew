@@ -5,7 +5,6 @@ const TABS = [
     { id: "pc", label: "PC Games" },
     { id: "ps5", label: "PS5" },
     { id: "racing", label: "Sim Racing" },
-    // { id: "cafe", label: "Food & Café" },
     { id: "pool", label: "Pool" },
 ];
 

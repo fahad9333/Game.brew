@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, X, ShoppingCart } from "lucide-react";
 import { IMAGES } from "@/lib/data";
+import { BOOKING_URL, handleExternalClick } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 
 const links = [
@@ -9,7 +10,7 @@ const links = [
     { to: "/about", label: "About" },
     { to: "/services", label: "Services" },
     { to: "/games", label: "Games" },
-    { to: "/booking", label: "Book Now" },
+    { to: BOOKING_URL, label: "Book Now", external: true },
     { to: "/cafe-booking", label: "Full Café" },
     { to: "/contact", label: "Contact" },
 ];
@@ -44,21 +45,35 @@ export default function Navbar() {
                 </Link>
 
                 <nav className="hidden lg:flex items-center gap-1">
-                    {links.map((l) => (
-                        <NavLink
-                            key={l.to}
-                            to={l.to}
-                            data-testid={`nav-${l.label.toLowerCase().replace(/ /g, "-")}-link`}
-                            className={({ isActive }) =>
-                                `font-display text-sm uppercase tracking-wider px-4 py-2 transition-colors ${
-                                    isActive ? "text-neon-red" : "text-white/80 hover:text-neon-red"
-                                }`
-                            }
-                            end={l.to === "/"}
-                        >
-                            {l.label}
-                        </NavLink>
-                    ))}
+                    {links.map((l) =>
+                        l.external ? (
+                            <a
+                                key={l.label}
+                                href={l.to}
+                                onClick={handleExternalClick(l.to)}
+                                target="_blank"
+                                rel="noreferrer"
+                                data-testid={`nav-${l.label.toLowerCase().replace(/ /g, "-")}-link`}
+                                className="font-display text-sm uppercase tracking-wider px-4 py-2 transition-colors text-white/80 hover:text-neon-red"
+                            >
+                                {l.label}
+                            </a>
+                        ) : (
+                            <NavLink
+                                key={l.to}
+                                to={l.to}
+                                data-testid={`nav-${l.label.toLowerCase().replace(/ /g, "-")}-link`}
+                                className={({ isActive }) =>
+                                    `font-display text-sm uppercase tracking-wider px-4 py-2 transition-colors ${
+                                        isActive ? "text-neon-red" : "text-white/80 hover:text-neon-red"
+                                    }`
+                                }
+                                end={l.to === "/"}
+                            >
+                                {l.label}
+                            </NavLink>
+                        )
+                    )}
                 </nav>
 
                 <div className="hidden lg:flex items-center gap-4">
@@ -70,13 +85,16 @@ export default function Navbar() {
                             </span>
                         </Link>
                     )}
-                    <Link
-                        to="/booking"
+                    <a
+                        href={BOOKING_URL}
+                        onClick={handleExternalClick(BOOKING_URL)}
+                        target="_blank"
+                        rel="noreferrer"
                         data-testid="navbar-cta-book-btn"
                         className="inline-flex items-center btn-clip bg-neon-red hover:bg-neon-redSoft text-white font-display uppercase tracking-wider text-sm px-6 py-3 transition-colors"
                     >
                         Book Slot
-                    </Link>
+                    </a>
                 </div>
 
                 <div className="lg:hidden flex items-center gap-4">
@@ -102,21 +120,35 @@ export default function Navbar() {
             {open && (
                 <div className="lg:hidden bg-black/95 border-t border-neon-red/30" data-testid="mobile-menu">
                     <div className="flex flex-col p-6 gap-2">
-                        {links.map((l) => (
-                            <NavLink
-                                key={l.to}
-                                to={l.to}
-                                data-testid={`mobile-nav-${l.label.toLowerCase().replace(/ /g, "-")}-link`}
-                                className={({ isActive }) =>
-                                    `font-display uppercase tracking-wider py-3 border-b border-white/10 ${
-                                        isActive ? "text-neon-red" : "text-white/80"
-                                    }`
-                                }
-                                end={l.to === "/"}
-                            >
-                                {l.label}
-                            </NavLink>
-                        ))}
+                        {links.map((l) =>
+                            l.external ? (
+                                <a
+                                    key={l.label}
+                                    href={l.to}
+                                    onClick={handleExternalClick(l.to)}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    data-testid={`mobile-nav-${l.label.toLowerCase().replace(/ /g, "-")}-link`}
+                                    className="font-display uppercase tracking-wider py-3 border-b border-white/10 text-white/80"
+                                >
+                                    {l.label}
+                                </a>
+                            ) : (
+                                <NavLink
+                                    key={l.to}
+                                    to={l.to}
+                                    data-testid={`mobile-nav-${l.label.toLowerCase().replace(/ /g, "-")}-link`}
+                                    className={({ isActive }) =>
+                                        `font-display uppercase tracking-wider py-3 border-b border-white/10 ${
+                                            isActive ? "text-neon-red" : "text-white/80"
+                                        }`
+                                    }
+                                    end={l.to === "/"}
+                                >
+                                    {l.label}
+                                </NavLink>
+                            )
+                        )}
                     </div>
                 </div>
             )}

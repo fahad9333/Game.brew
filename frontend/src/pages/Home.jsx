@@ -1,18 +1,20 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ArrowRight, Zap, Monitor, Gamepad2, Car, CircleDot, Coffee, PartyPopper, Star } from "lucide-react";
-import { api, waLink, handleExternalClick } from "@/lib/api";
-import { IMAGES, TESTIMONIALS, FEATURES } from "@/lib/data";
+import { api, BOOKING_URL, waLink, handleExternalClick } from "@/lib/api";
+import { IMAGES, TESTIMONIALS, FEATURES, DEFAULT_SERVICES } from "@/lib/data";
 import ServiceCard from "@/components/ServiceCard";
 import InstagramGrid from "@/components/InstagramGrid";
 
 const iconMap = { monitor: Monitor, "gamepad-2": Gamepad2, car: Car, "circle-dot": CircleDot, coffee: Coffee, "party-popper": PartyPopper };
 
 export default function Home() {
-    const [services, setServices] = useState([]);
+    const [services, setServices] = useState(DEFAULT_SERVICES);
 
     useEffect(() => {
-        api.get("/services").then((r) => setServices(r.data.services || [])).catch(() => {});
+        api.get("/services").then((r) => {
+            if (r.data?.services?.length) setServices(r.data.services);
+        }).catch(() => {});
     }, []);
 
     return (
@@ -39,32 +41,25 @@ export default function Home() {
                             EXPERIENCE.
                         </h1>
                         <p className="rise-in text-white/70 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed" style={{animationDelay:'240ms'}}>
-                            10 PCs. 4 private PS5 rooms. 2 full-motion sim racers. 2 American pool tables.
+                            14 PCs. 4 private PS5 rooms. 2 full-motion sim racers. 2 American pool tables.
                             One cyberpunk cathedral built for gamers.
                         </p>
                         <div className="rise-in flex flex-wrap gap-4" style={{animationDelay:'360ms'}}>
-                            <Link
-                                to="/booking"
+                            <a
+                                href={BOOKING_URL}
+                                onClick={handleExternalClick(BOOKING_URL)}
+                                target="_blank"
+                                rel="noreferrer"
                                 data-testid="hero-book-btn"
                                 className="btn-clip bg-neon-red hover:bg-neon-redSoft text-white font-display uppercase tracking-widest text-sm px-8 py-4 inline-flex items-center gap-2 shadow-[0_0_30px_rgba(255,0,51,0.4)]"
                             >
                                 <Zap size={16}/> Book a Slot
-                            </Link>
-                            <a
-                                href={waLink()}
-                                onClick={handleExternalClick(waLink())}
-                                target="_blank"
-                                rel="noreferrer"
-                                data-testid="hero-whatsapp-btn"
-                                className="btn-clip border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-black font-display uppercase tracking-widest text-sm px-8 py-4 inline-flex items-center gap-2 transition-colors"
-                            >
-                                WhatsApp to Book
                             </a>
                         </div>
 
                         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl">
                             {[
-                                {k:"10", v:"Gaming PCs"},
+                                {k:"14", v:"Gaming PCs"},
                                 {k:"4", v:"PS5 Rooms"},
                                 {k:"2", v:"Sim Racers"},
                                 {k:"2", v:"Pool Tables"},
@@ -74,6 +69,80 @@ export default function Home() {
                                     <div className="font-display text-xs tracking-widest uppercase text-white/60 mt-1">{s.v}</div>
                                 </div>
                             ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* EXCLUSIVE GTA VI SPOTLIGHT */}
+            <section className="relative py-20 bg-black overflow-hidden border-y border-neon-red/25" data-testid="gta6-section">
+                <div className="absolute inset-0 gb-grid opacity-30" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#ff0033]/15 via-black/90 to-[#00e5ff]/10" />
+                <div className="relative max-w-7xl mx-auto px-6">
+                    <div className="glass neon-border p-8 md:p-12 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-72 h-72 bg-neon-red/10 rounded-full blur-3xl pointer-events-none" />
+                        <div className="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                            <div className="lg:col-span-7">
+                                <div className="inline-flex items-center gap-2 bg-neon-red/15 border border-neon-red/50 px-3 py-1 mb-5">
+                                    <span className="w-2 h-2 rounded-full bg-neon-red animate-pulse" />
+                                    <span className="font-display text-xs tracking-[0.35em] text-neon-red uppercase">
+                                        Exclusive · Now Available
+                                    </span>
+                                </div>
+                                <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4">
+                                    GRAND THEFT AUTO <span className="neon-red pulse-glow">VI</span>
+                                </h2>
+                                <p className="text-white/75 text-base md:text-lg max-w-2xl mb-6 leading-relaxed">
+                                    Experience Vice City on our 4K PS5 Private Rooms with surround sound and plush seating.
+                                    Limited slots — lock in your session before they're gone.
+                                </p>
+                                <div className="flex flex-wrap gap-4">
+                                    <a
+                                        href={BOOKING_URL}
+                                        onClick={handleExternalClick(BOOKING_URL)}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        data-testid="gta6-book-btn"
+                                        className="btn-clip bg-neon-red hover:bg-neon-redSoft text-white font-display uppercase tracking-widest text-sm px-8 py-4 inline-flex items-center gap-2 shadow-[0_0_25px_rgba(255,0,51,0.35)] transition-colors"
+                                    >
+                                        <Zap size={16} /> Book GTA VI Slot
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="lg:col-span-5 space-y-5">
+                                <div className="relative overflow-hidden neon-border aspect-[16/9] group">
+                                    <img
+                                        src={IMAGES.gta6}
+                                        alt="Grand Theft Auto VI Cover"
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                                </div>
+
+                                <div className="bg-black/70 border border-white/15 p-6 md:p-8 space-y-5">
+                                    <div className="font-display text-xs tracking-[0.3em] uppercase text-white/50">
+                                        // GTA VI Session Rates
+                                    </div>
+                                    <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
+                                        <div>
+                                            <div className="font-display text-sm uppercase tracking-wider text-white/80">1 Hour Session</div>
+                                            <div className="text-xs text-white/50">Full 4K PS5 Private Room</div>
+                                        </div>
+                                        <div className="font-display text-3xl md:text-4xl font-black neon-red">₹200</div>
+                                    </div>
+                                    <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
+                                        <div>
+                                            <div className="font-display text-sm uppercase tracking-wider text-white/80">Half Hour Session</div>
+                                            <div className="text-xs text-white/50">30 mins quick drop-in</div>
+                                        </div>
+                                        <div className="font-display text-2xl md:text-3xl font-bold text-white">₹120</div>
+                                    </div>
+                                    <div className="text-xs font-display tracking-widest uppercase text-white/50">
+                                        All prices are inclusive of taxes
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -140,7 +209,7 @@ export default function Home() {
                         <div className="font-display text-sm tracking-widest uppercase text-neon-red mb-2">Only a few weekends left this month</div>
                         <div className="font-display text-3xl font-bold mb-3">Squad Nights · Birthdays · Launches</div>
                         <ul className="space-y-2 text-white/70">
-                            <li>· All 10 PCs + 4 PS5 rooms reserved for your group</li>
+                            <li>· All 14 PCs + 4 PS5 rooms reserved for your group</li>
                             <li>· Custom food & drinks menu</li>
                             <li>· Private tournament setup on request</li>
                             <li>· Photographer add-on available</li>

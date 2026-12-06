@@ -4,7 +4,7 @@ import { IMAGES } from "@/lib/data";
 
 const tiles = [
     { img: IMAGES.pc, caption: "PC BATTLE STATION · RGB on point" },
-    { img: IMAGES.skullPc, caption: "GHOST MODE · 10 RIGS RAGING" },
+    { img: IMAGES.skullPc, caption: "GHOST MODE · 14 RIGS RAGING" },
     { img: IMAGES.racing, caption: "FULL MOTION SIM RACING" },
     { img: IMAGES.pool, caption: "AMERICAN POOL · Under the red lights" },
     { img: IMAGES.ps5Rooms, caption: "PS5 PRIVATE PODS · Soundproofed" },
